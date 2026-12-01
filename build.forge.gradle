@@ -1,0 +1,105 @@
+//file:noinspection GroovyAssignabilityCheck
+//file:noinspection DependencyNotationArgument
+
+plugins {
+    id "java"
+    id "net.minecraftforge.gradle" version "7.0.41"
+}
+
+def minecraftVersion = project.property("minecraft_version").toString()
+def targetJavaVersion = minecraftVersion.startsWith("26") ? 25 : 21
+
+stonecutter.constants.match("forge", "fabric", "neoforge", "forge")
+
+def needsHudMixin = stonecutter.eval(minecraftVersion, "<1.21.1")
+        || (stonecutter.eval(minecraftVersion, ">=1.21.6") && stonecutter.eval(minecraftVersion, "<1.21.8"))
+def mixinConfigs = ["rthuds.client.mixins.json"]
+if (needsHudMixin) mixinConfigs.add("rthuds.forgehud.mixins.json")
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "RTHuds-${minecraftVersion}-forge"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    withSourcesJar()
+}
+
+sourceSets {
+    client
+}
+
+sourceSets.main.java.source(sourceSets.client.java)
+sourceSets.main.resources.source(sourceSets.client.resources)
+
+sourceSets.configureEach { sourceSet ->
+    def directory = layout.buildDirectory.dir("sourceSets/${sourceSet.name}")
+    sourceSet.output.resourcesDir = directory
+    sourceSet.java.destinationDirectory = directory
+}
+
+minecraft {
+    mappings channel: "official", version: minecraftVersion
+
+    runs {
+        configureEach {
+            workingDir = rootProject.layout.projectDirectory.dir("run/forge-${minecraftVersion}")
+            mixinConfigs.each { args "--mixin.config", it }
+        }
+        register("client")
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraftVersion}-${project.forge_version}")
+}
+
+processResources {
+    def packFormat = project.property("pack_format").toString()
+    def properties = [
+            "version"                : project.version,
+            "license"                : project.license,
+            "forge_major"            : (findProperty("forge_min_major") ?: project.forge_version.toString().split("\\.")[0]).toString(),
+            "minecraft_version_range": project.minecraft_version_range,
+            "pack_format_entries"    : stonecutter.eval(minecraftVersion, ">=1.21.9")
+                    ? "\"min_format\": ${packFormat},\n    \"max_format\": ${packFormat}".toString()
+                    : "\"pack_format\": ${packFormat}".toString()
+    ]
+    inputs.properties(properties)
+    filteringCharset "UTF-8"
+    exclude "fabric.mod.json", "META-INF/neoforge.mods.toml"
+    if (!needsHudMixin) exclude "rthuds.forgehud.mixins.json"
+    filesMatching(["META-INF/mods.toml", "pack.mcmeta"]) {
+        expand(properties)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release.set(targetJavaVersion)
+}
+
+tasks.withType(JavaExec).configureEach {
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    })
+}
+
+jar {
+    manifest {
+        attributes("MixinConfigs": mixinConfigs.join(","))
+    }
+    from(rootProject.file("LICENSE")) {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}

@@ -21,7 +21,7 @@ import net.minecraft.client.gui.Hud;
 //?}
 public abstract class HotbarOffhandMixin {
 
-//? if >=26.1.2 {
+//? if >=26.1 {
     @Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", ordinal = 0))
 //?} else {
@@ -33,7 +33,7 @@ public abstract class HotbarOffhandMixin {
         return ArmorHudRenderer.hidesVanillaOffhand() || stack.isEmpty();
     }
 
-//? if >=26.1.2 {
+//? if >=26.1 {
     @Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", ordinal = 1))
 //?} else {

@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "${license}"
+issueTrackerURL = "https://github.com/RodinCeyhan/RTHuds/issues"
+
+[[mods]]
+modId = "rthuds"
+version = "${version}"
+displayName = "RTHuds"
+displayURL = "https://github.com/RodinCeyhan/RTHuds"
+authors = "RodinToprak"
+description = "Coordinates show yaw, pitch, direction, fps, converter and armor information."
+
+[[mixins]]
+config = "rthuds.client.mixins.json"
+
+[[dependencies.rthuds]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.rthuds]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "CLIENT"

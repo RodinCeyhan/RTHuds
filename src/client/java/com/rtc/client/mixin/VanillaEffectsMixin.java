@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >=26.2 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
-//?} else if >=26.1.2 {
+//?} else if >=26.1 {
 /*import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
  */
@@ -28,7 +28,7 @@ import net.minecraft.client.DeltaTracker;
 //?}
 public abstract class VanillaEffectsMixin {
 
-//? if >=26.1.2 {
+//? if >=26.1 {
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
     private void rthuds$hideVanillaEffects(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 //?} else {

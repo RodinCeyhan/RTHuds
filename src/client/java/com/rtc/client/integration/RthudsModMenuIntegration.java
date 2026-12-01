@@ -1,3 +1,4 @@
+//? if fabric {
 package com.rtc.client.integration;
 
 import com.rtc.client.huds.HudEditorScreen;
@@ -11,3 +12,4 @@ public class RthudsModMenuIntegration implements ModMenuApi {
         return parent -> new HudEditorScreen();
     }
 }
+//?}

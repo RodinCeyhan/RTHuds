@@ -13,6 +13,8 @@ buildscript {
     }
 }
 
+stonecutter.constants.match("fabric", "fabric", "neoforge", "forge")
+
 version = project.mod_version
 group = project.maven_group
 
@@ -89,6 +91,8 @@ processResources {
     inputs.property "loader_version", project.loader_version
 
     filteringCharset "UTF-8"
+
+    exclude "META-INF/mods.toml", "META-INF/neoforge.mods.toml", "pack.mcmeta", "rthuds.forgehud.mixins.json"
 
     filesMatching("fabric.mod.json") {
         expand(

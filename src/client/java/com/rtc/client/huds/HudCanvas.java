@@ -9,14 +9,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-//? if >=26.1.2 {
+//? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 //?} else if >=1.21.6 {
 /*import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
  */
-//?} else if >=1.21.3 {
+//?} else if >=1.21.2 {
 /*import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
  */
@@ -33,7 +33,7 @@ import net.minecraft.resources.Identifier;
 //?}
 
 public final class HudCanvas {
-    //? if >=26.1.2 {
+    //? if >=26.1 {
     private final GuiGraphicsExtractor g;
 
     public HudCanvas(GuiGraphicsExtractor g) {
@@ -82,7 +82,7 @@ public final class HudCanvas {
 //?}
 //? if >=1.21.6 {
         g.blitSprite(RenderPipelines.GUI_TEXTURED, t, x, y, w, h);
-//?} else if >=1.21.3 {
+//?} else if >=1.21.2 {
         /*        g.blitSprite(RenderType::guiTextured, t, x, y, w, h);
          */
 //?} else {
@@ -100,7 +100,7 @@ public final class HudCanvas {
 //?}
 //? if >=1.21.6 {
         g.blit(RenderPipelines.GUI_TEXTURED, t, x, y, 0F, 0F, w, h, w, h);
-//?} else if >=1.21.3 {
+//?} else if >=1.21.2 {
         /*        g.blit(RenderType::guiTextured, t, x, y, 0F, 0F, w, h, w, h);
          */
 //?} else {
@@ -188,7 +188,7 @@ public final class HudCanvas {
 //?} else if >=1.21.6 {
         /*        blitSprite(net.minecraft.client.gui.Gui.getMobEffectSprite(effect), x, y, size, size);
          */
-//?} else if >=1.21.3 {
+//?} else if >=1.21.2 {
         /*        g.blitSprite(RenderType::guiTextured, Minecraft.getInstance().getMobEffectTextures().get(effect), x, y, size, size);
          */
 //?} else {
@@ -198,7 +198,7 @@ public final class HudCanvas {
     }
 
     public void item(Player player, ItemStack stack, int x, int y) {
-//? if >=26.1.2 {
+//? if >=26.1 {
         g.item(player, stack, x, y, 0);
 //?} else {
         /*        g.renderItem(player, stack, x, y, 0);
@@ -224,7 +224,7 @@ public final class HudCanvas {
         int dx = x - 2, dy = y - 2;
 //? if >=1.21.6 {
         g.blit(RenderPipelines.GUI_TEXTURED, texture, dx, dy, 21F, 1F, d, d, 20, 20, 182, 22);
-//?} else if >=1.21.3 {
+//?} else if >=1.21.2 {
         /*        g.blit(RenderType::guiTextured, texture, dx, dy, 21F, 1F, d, d, 20, 20, 182, 22);
          */
 //?} else {

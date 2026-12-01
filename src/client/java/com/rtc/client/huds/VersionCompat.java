@@ -50,7 +50,7 @@ public final class VersionCompat {
     }
 
     public static boolean isShiftDown() {
-//? if >=1.21.11 {
+//? if >=1.21.9 {
         return Minecraft.getInstance().hasShiftDown();
 //?} else {
         /*        return net.minecraft.client.gui.screens.Screen.hasShiftDown();

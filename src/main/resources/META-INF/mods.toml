@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[${forge_major},)"
+license = "${license}"
+issueTrackerURL = "https://github.com/RodinCeyhan/RTHuds/issues"
+clientSideOnly = true
+
+[[mods]]
+modId = "rthuds"
+version = "${version}"
+displayName = "RTHuds"
+displayURL = "https://github.com/RodinCeyhan/RTHuds"
+authors = "RodinToprak"
+description = "Coordinates show yaw, pitch, direction, fps, converter and armor information."
+
+[[dependencies.rthuds]]
+modId = "forge"
+mandatory = true
+versionRange = "[${forge_major},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.rthuds]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "CLIENT"

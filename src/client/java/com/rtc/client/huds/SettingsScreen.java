@@ -14,7 +14,7 @@ import java.util.function.IntFunction;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
-//? if >=26.1.2 {
+//? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
 /*import net.minecraft.client.gui.GuiGraphics;
@@ -23,7 +23,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 //? if >=1.21.9 {
 import net.minecraft.client.input.MouseButtonEvent;
-import org.jspecify.annotations.NonNull;
 //?}
 
 public abstract class SettingsScreen extends Screen {
@@ -181,17 +180,24 @@ public abstract class SettingsScreen extends Screen {
         }
     }
 
-    //? if >=26.1.2 {
+    //? if >=26.1 {
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor g, int mx, int my, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
         drawAll(new HudCanvas(g), mx, my);
         super.extractRenderState(g, mx, my, delta);
     }
-//?} else {
+//?} else if >=1.21.6 {
 /*    @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         drawAll(new HudCanvas(g), mx, my);
         super.render(g, mx, my, delta);
+    }
+ */
+//?} else {
+/*    @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
+        super.renderBackground(g, mx, my, delta);
+        drawAll(new HudCanvas(g), mx, my);
     }
  */
 //?}
@@ -238,17 +244,17 @@ public abstract class SettingsScreen extends Screen {
 
     //? if >=1.21.9 {
     @Override
-    public boolean mouseClicked(@NonNull MouseButtonEvent e, boolean doubleClick) {
+    public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         return onPress(e.x(), e.y(), e.button()) || super.mouseClicked(e, doubleClick);
     }
 
     @Override
-    public boolean mouseDragged(@NonNull MouseButtonEvent e, double dx, double dy) {
+    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
         return onDrag(e.x()) || super.mouseDragged(e, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(@NonNull MouseButtonEvent e) {
+    public boolean mouseReleased(MouseButtonEvent e) {
         return onRelease() || super.mouseReleased(e);
     }
 //?} else {

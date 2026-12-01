@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-//? if >=26.1.2 {
+//? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
 /*import net.minecraft.client.gui.GuiGraphics;
@@ -17,7 +17,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 //? if >=1.21.9 {
 import net.minecraft.client.input.MouseButtonEvent;
-import org.jspecify.annotations.NonNull;
 //?}
 
 @SuppressWarnings({"SameParameterValue"})
@@ -202,9 +201,9 @@ public final class HudEditorScreen extends Screen {
         }
     }
 
-    //? if >=26.1.2 {
+    //? if >=26.1 {
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor g, int mx, int my, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
         super.extractRenderState(g, mx, my, delta);
         drawScreen(new HudCanvas(g), mx, my);
     }
@@ -446,7 +445,7 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public boolean mouseReleased(@NonNull MouseButtonEvent e) {
+    public boolean mouseReleased(MouseButtonEvent e) {
         return onRelease() || super.mouseReleased(e);
     }
 //?} else {

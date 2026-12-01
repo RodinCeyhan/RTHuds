@@ -11,7 +11,7 @@
   "icon": "assets/rthuds/textures/rthuds.png",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.rtc.client.RTHudsClient"],
+    "client": ["com.rtc.client.platform.FabricEntrypoint"],
     "modmenu": [
       "com.rtc.client.integration.RthudsModMenuIntegration"
     ]

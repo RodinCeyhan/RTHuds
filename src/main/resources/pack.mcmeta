@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "RTHuds",
+    ${pack_format_entries}
+  }
+}
